@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Visitor Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #d3d3d3;
+            margin: 0;
+            padding: 0;
+        }
+        .marquee-wrapper {
+            background-color: #eee;
+            padding: 15px 0;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #333;
+        }
+        .marquee-text:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        nav.main-nav {
+            background-color: #0077cc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+        nav.main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+        nav.main-nav li {
+            margin: 0;
+        }
+        nav.main-nav a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav.main-nav a:hover {
+            background-color: #005fa3;
+        }
+        .counter-box {
+            background: white;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            margin: 50px auto;
+            max-width: 90%;
+        }
+        .counter-box h2 {
+            margin-bottom: 20px;
+        }
+        .count {
+            font-size: 3em;
+            color: #0077cc;
+        }
+        .stats {
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #444;
+        }
+        canvas {
+            margin: 40px auto;
+            max-width: 90%;
+        }
+        @media (max-width: 600px) {
+            .marquee-text { font-size: 1.2em; }
+            nav.main-nav ul { flex-direction: column; }
+            nav.main-nav a { text-align: center; padding: 12px; }
+            .counter-box { padding: 25px; }
+            .count { font-size: 2.2em; }
+            .stats { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Marquee -->
+    <div class="marquee-wrapper">
+        <div class="marquee-text">Welcome to Win~A~Soul Arts Foundation!</div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li> 
+        <li><a href="admin.html">Admin</a></li> 
+      </ul>
+    </nav>
+
+    <!-- Visitor Counter -->
+    <div class="counter-box">
+        <h2><b>You are visitor number:</b></h2>
+        <div class="count">1234</div>
+
+        <div class="stats">
+            <p><strong>Today's Visitors:</strong> 56</p>
+            <p><strong>This Week's Visitors:</strong> 321</p>
+            <p><strong>Your IP:</strong> 192.0.2.1</p>
+                    </div>
+    </div>
+
+    <!-- Charts -->
+    <canvas id="dailyChart" width="600" height="300"></canvas>
+    <canvas id="weeklyChart" width="600" height="300"></canvas>
+
+    <script>
+        // Sample static data
+        var dailyData = {
+            "2025-08-11": 12,
+            "2025-08-12": 23,
+            "2025-08-13": 18,
+            "2025-08-14": 30,
+            "2025-08-15": 28,
+            "2025-08-16": 45,
+            "2025-08-17": 56
+        };
+        var weeklyData = {
+            "2025-W32": 133,
+            "2025-W33": 321
+        };
+
+        function prepareChartData(dataObj) {
+            var labels = Object.keys(dataObj).sort();
+            var values = labels.map(label => dataObj[label]);
+            return { labels, values };
+        }
+
+        var daily = prepareChartData(dailyData);
+        var weekly = prepareChartData(weeklyData);
+
+        new Chart(document.getElementById('dailyChart'), {
+            type: 'line',
+            data: {
+                labels: daily.labels,
+                datasets: [{
+                    label: "Daily Visitors",
+                    data: daily.values,
+                    backgroundColor: "rgba(0, 119, 204, 0.2)",
+                    borderColor: "rgba(0, 119, 204, 1)",
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, precision: 0 }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('weeklyChart'), {
+            type: 'bar',
+            data: {
+                labels: weekly.labels,
+                datasets: [{
+                    label: "Weekly Visitors",
+                    data: weekly.values,
+                    backgroundColor: "rgba(0, 119, 204, 0.6)",
+                    borderColor: "rgba(0, 119, 204, 1)",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, precision: 0 }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

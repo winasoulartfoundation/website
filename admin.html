@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel (Static Template)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e2f;
+            color: #ddd;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #a0a0ff;
+            letter-spacing: 1.5px;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav a {
+            color: #8faaff;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 12px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        .nav a:hover {
+            background-color: #3a3a6a;
+            color: #fff;
+        }
+        .tab {
+            max-width: 900px;
+            background: #2b2b4d;
+            margin: 0 auto 40px;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ddd;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #444;
+            vertical-align: top;
+        }
+        th {
+            background-color: #3a3a6a;
+            font-weight: 700;
+            text-align: left;
+        }
+        tr:nth-child(even) {
+            background-color: #2e2e50;
+        }
+        button, input[type="file"] {
+            background-color: #5a4de8;
+            border: none;
+            color: #fff;
+            padding: 8px 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #453acc;
+        }
+        input[type="file"] {
+            background-color: #fff;
+            color: #000;
+            width: calc(100% - 140px);
+            margin-right: 10px;
+        }
+        .gallery img {
+            width: 100px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        pre {
+            background: #121228;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            max-height: 400px;
+            font-size: 0.85em;
+            color: #a8a8ff;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            text-align: center;
+        }
+        .login-box h2 {
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #fff;
+        }
+        .login-box input, .login-box button, .login-box a {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+        }
+        .login-box input {
+            background: #fff;
+            color: #000;
+        }
+        .login-box button {
+            background-color: #5a4de8;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .login-box button:hover {
+            background-color: #4a3dc6;
+        }
+        .login-box a {
+            color: #d0d0ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+        .error {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Static Login Form -->
+<div class="login-container">
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <!-- Example error display -->
+    <p class="error" style="display:none;">Invalid username or password.</p>
+    <form>
+      <input type="text" placeholder="Username" required autofocus>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <a href="#">Back to Home</a>
+  </div>
+</div>
+
+<!-- Static Admin Panel -->
+<!-- To display this instead of the login form, hide the login-container and show below section -->
+<!-- Example: add `style="display:none;"` to login-container and render below -->
+
+<h1>Admin Panel</h1>
+<div class="nav">
+  <a href="#">Messages</a> |
+  <a href="#">Upload Image</a> |
+  <a href="#">Logs</a> |
+  <a href="#">Export CSV</a> |
+  <a href="#">Logout</a>
+</div>
+
+<div class="tab">
+  <h2>Contact Messages</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Message</th><th>Date</th><th>Delete</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td><td>John Doe</td><td>john@example.com</td><td>Hello!</td><td>2025-08-17</td>
+        <td><button>Delete</button></td>
+      </tr>
+      <!-- More static rows as needed -->
+    </tbody>
+  </table>
+</div>
+
+<div class="tab">
+  <h2>Upload Gallery Image</h2>
+  <form>
+    <input type="file" disabled>
+    <button disabled>Upload</button>
+  </form>
+  <div class="gallery">
+    <img src="placeholder1.jpg" alt="Gallery Image">
+    <img src="placeholder2.jpg" alt="Gallery Image">
+  </div>
+</div>
+
+<div class="tab">
+  <h2>Visitor Logs</h2>
+  <pre>
+2025-08-17 10:00:00 - IP: 192.0.2.1 - Lilongwe, Malawi
+2025-08-17 09:50:45 - IP: 203.0.113.5 - Blantyre, Malawi
+  </pre>
+</div>
+
+</body>
+</html>

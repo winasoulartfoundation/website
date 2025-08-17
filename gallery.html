@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gallery - Win~A~Soul Arts Foundation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d3d3d3;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav.main-nav {
+            background-color: #0077cc;
+            padding: 0;
+            margin: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        nav.main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav.main-nav li {
+            margin: 0;
+        }
+
+        nav.main-nav a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        nav.main-nav a:hover {
+            background-color: #005fa3;
+        }
+
+        /* Container */
+        .content-box {
+            max-width: 900px;
+            margin: 50px auto 80px;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0077cc;
+            margin-bottom: 30px;
+        }
+
+        /* Gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Optional captions */
+        .caption {
+            padding: 8px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        @media (max-width: 600px) {
+            .content-box {
+                padding: 20px 15px;
+                margin: 30px 10px 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li> 
+      </ul>
+    </nav>
+
+    <div class="content-box">
+        <h1>Gallery</h1>
+        <div class="gallery-grid">
+            <a href="images/art1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                <imG src="images/A.jpg" height="95" width="95"  alt="Art 1" />
+                <div class="caption">Performance Art 1</div>
+            </a>
+             <imG src="images/B.jpg" height="95" width="95" class="gallery-item" target="_blank" rel="noopener">
+                              
+            </a>
+            <a href="images/art3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                           <imG src="images/C.jpg" height="95" width="95" alt="Art 3" />
+                <div class="caption">Dance Performance 3</div>
+            </a>
+            <a href="images/art4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                 <imG src="images/D.jpg" height="95" width="95"alt="Art 4" />
+                <div class="caption">Community Outreach</div>
+            </a>
+            <a href="images/art5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                <imG src="images/E.jpg" height="95" width="95" alt="Art 5" />
+                <div class="caption">Workshops</div>
+            </a>
+              </a>
+        </div>
+    </div>
+
+</body>
+</html>
